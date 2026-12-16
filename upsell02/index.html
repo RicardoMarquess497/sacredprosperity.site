@@ -257,6 +257,23 @@ body{
 }
 
 /* ========================================= */
+/* KIWIFY - BOTÕES DO UPSELL */
+/* ========================================= */
+
+/* esconde a caixa de preço que a Kiwify coloca acima do botão */
+#kiwify-upsell-5rhBRtI .kiwify-upsell-inline-price{
+    display:none !important;
+}
+
+.kiwify-botoes{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:12px;
+    text-align:center;
+}
+
+/* ========================================= */
 /* MOBILE */
 /* ========================================= */
 
@@ -379,12 +396,6 @@ fbq(
 );
 
 </script>
-
-<!-- ========================================= -->
-<!-- KASHPAY UPSELL -->
-<!-- ========================================= -->
-
-<script src="https://checkout.kashpay.com.br/scripts/upsell-processor.js" data-kashpay-upsell-delay-support></script>
 
 </head>
 
@@ -684,11 +695,20 @@ Votre prix :
 </div>
 
 <!-- ========================================= -->
-<!-- BOTÕES KASHPAY (SIM / NÃO) - UPSELL 2 -->
+<!-- BOTÕES KIWIFY (SIM / NÃO) - UPSELL 2 -->
 <!-- (aparecem junto com a oferta, pelo tempo do vídeo) -->
 <!-- ========================================= -->
 
-<div style="display: flex; flex-direction: column; align-items: center; gap: 12px;"><button type="button" onclick="acceptUpsell('https://checkout.kashpay.com.br/u/7366806075b76de8')" style="font-family: 'Poppins'; font-size: 18px; font-weight: 600; line-height: 1.3; color: #ffffff; background-color: #057932; border: none; border-radius: 10px; padding: 13px 7%; cursor: pointer; text-align: center; display: block; margin: auto;">OUI, AJOUTER À MA COMMANDE >></button><p class="aviso-3ds" style="font-family: 'Poppins'; font-size: 13px; line-height: 1.4; color: #555555; text-align: center; margin: 4px auto 0; max-width: 420px;">🔒 Ta banque peut te demander une confirmation (application ou SMS) : valide-la pour recevoir ton accès.</p><button type="button" onclick="declineUpsell('https://checkout.kashpay.com.br/u/7366806075b76de8')" style="font-family: 'Poppins'; font-size: 15px; font-weight: 600; line-height: 1.3; color: #ffffff; background-color: #dc2626; border: none; border-radius: 10px; padding: 10px 5%; cursor: pointer; text-align: center; display: block; margin: auto;">Non, je renonce à ces avantages…</button></div>
+<div class="kiwify-botoes">
+
+<div id="kiwify-upsell-5rhBRtI" data-upsell-url="" data-downsell-url="https://sacredprosperity.site/downsell02/?src=aurora" style="--kiwify-upsell-accept-bg:#106534;--kiwify-upsell-accept-color:#FFFFFF">
+          <button id="kiwify-upsell-trigger-5rhBRtI">OUI, AJOUTER À MA COMMANDE</button>
+          <div id="kiwify-upsell-cancel-trigger-5rhBRtI">Non, je renonce à ces avantages…</div>
+        </div><script src="https://snippets.kiwify.com/upsell-v2/upsell.min.js"></script>
+
+<p class="aviso-3ds" style="font-family: 'Poppins'; font-size: 13px; line-height: 1.4; color: #555555; text-align: center; margin: 4px auto 0; max-width: 420px;">🔒 Ta banque peut te demander une confirmation (application ou SMS) : valide-la pour recevoir ton accès.</p>
+
+</div>
 
 </div>
 

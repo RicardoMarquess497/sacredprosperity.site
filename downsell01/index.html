@@ -487,6 +487,58 @@ body{
         font-size:13px;
     }
 }
+
+/* ===== KIWIFY ===== */
+
+/* esconde a caixa de preço que a Kiwify coloca acima do botão */
+#kiwify-upsell-3oLEQ2J .kiwify-upsell-inline-price{
+    display:none !important;
+}
+
+.kiwify-botoes{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:12px;
+    text-align:center;
+    font-family:'Montserrat',sans-serif;
+}
+
+.kw-proxy-sim{
+    display:block;
+    width:100%;
+    max-width:480px;
+    margin:0 auto;
+    padding:16px 20px;
+    border:0;
+    border-radius:8px;
+    background:#11743a;
+    color:#FFFFFF;
+    font-family:inherit;
+    font-size:18px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.kw-proxy-sim:hover{
+    filter:brightness(.93);
+}
+
+.kw-proxy-nao{
+    margin-top:8px;
+    color:#4b5563;
+    font-size:16px;
+    font-weight:600;
+    text-decoration:underline;
+    cursor:pointer;
+}
+
+@media (max-width:767px){
+    .kw-proxy-sim{
+        padding:14px 16px;
+        font-size:16px;
+    }
+}
 </style>
 
 <!-- META PIXEL -->
@@ -514,8 +566,6 @@ src="https://www.facebook.com/tr?id=1061880189599809&ev=PageView&noscript=1"
 </noscript>
 <!-- END META PIXEL -->
 
-<!-- KASHPAY UPSELL -->
-<script src="https://checkout.kashpay.com.br/scripts/upsell-processor.js"></script>
 
 </head>
 
@@ -677,8 +727,17 @@ avec une réduction spéciale…
     <span class="cta-price-new js-price-new">€ 37,00</span>
 </div>
 
-<!-- BOTÕES KASHPAY (SIM / NÃO) - DOWNSELL 1 -->
-<div style="display: flex; flex-direction: column; align-items: center; gap: 12px;"><button type="button" onclick="acceptUpsell('https://checkout.kashpay.com.br/u/b9288016c2aca350')" style="font-family: 'Poppins'; font-size: 18px; font-weight: 600; line-height: 1.3; color: #ffffff; background-color: #057932; border: none; border-radius: 10px; padding: 13px 7%; cursor: pointer; text-align: center; display: block; margin: auto;">OUI, AJOUTER À MA COMMANDE >></button><p class="aviso-3ds" style="font-family: 'Poppins'; font-size: 13px; line-height: 1.4; color: #555555; text-align: center; margin: 4px auto 0; max-width: 420px;">🔒 Ta banque peut te demander une confirmation (application ou SMS) : valide-la pour recevoir ton accès.</p><button type="button" onclick="declineUpsell('https://checkout.kashpay.com.br/u/b9288016c2aca350')" style="font-family: 'Poppins'; font-size: 15px; font-weight: 600; line-height: 1.3; color: #ffffff; background-color: #dc2626; border: none; border-radius: 10px; padding: 10px 5%; cursor: pointer; text-align: center; display: block; margin: auto;">Non, je renonce à ces avantages…</button></div>
+<!-- BOTÕES KIWIFY (SIM / NÃO) - DOWNSELL 1 -->
+<div class="kiwify-botoes">
+
+<div id="kiwify-upsell-3oLEQ2J" data-upsell-url="https://sacredprosperity.site/upsell02/?src=aurora" data-downsell-url="https://sacredprosperity.site/upsell02/?src=aurora" style="--kiwify-upsell-accept-bg:#11743a;--kiwify-upsell-accept-color:#FFFFFF">
+          <button id="kiwify-upsell-trigger-3oLEQ2J">OUI, AJOUTER À MA COMMANDE</button>
+          <div id="kiwify-upsell-cancel-trigger-3oLEQ2J">Non, je renonce à ces avantages</div>
+        </div><script src="https://snippets.kiwify.com/upsell-v2/upsell.min.js"></script>
+
+<p class="aviso-3ds" style="font-family: 'Poppins'; font-size: 13px; line-height: 1.4; color: #555555; text-align: center; margin: 4px auto 0; max-width: 420px;">🔒 Ta banque peut te demander une confirmation (application ou SMS) : valide-la pour recevoir ton accès.</p>
+
+</div>
 
 </div>
 
@@ -796,8 +855,16 @@ Ne manquez pas cette opportunité unique de transformation !
 
 </div>
 
-<!-- BOTÕES KASHPAY (SIM / NÃO) - DOWNSELL 1 -->
-<div style="display: flex; flex-direction: column; align-items: center; gap: 12px;"><button type="button" onclick="acceptUpsell('https://checkout.kashpay.com.br/u/b9288016c2aca350')" style="font-family: 'Poppins'; font-size: 18px; font-weight: 600; line-height: 1.3; color: #ffffff; background-color: #057932; border: none; border-radius: 10px; padding: 13px 7%; cursor: pointer; text-align: center; display: block; margin: auto;">OUI, AJOUTER À MA COMMANDE >></button><p class="aviso-3ds" style="font-family: 'Poppins'; font-size: 13px; line-height: 1.4; color: #555555; text-align: center; margin: 4px auto 0; max-width: 420px;">🔒 Ta banque peut te demander une confirmation (application ou SMS) : valide-la pour recevoir ton accès.</p><button type="button" onclick="declineUpsell('https://checkout.kashpay.com.br/u/b9288016c2aca350')" style="font-family: 'Poppins'; font-size: 15px; font-weight: 600; line-height: 1.3; color: #ffffff; background-color: #dc2626; border: none; border-radius: 10px; padding: 10px 5%; cursor: pointer; text-align: center; display: block; margin: auto;">Non, je renonce à ces avantages…</button></div>
+<!-- BOTÕES KIWIFY (SIM / NÃO) - DOWNSELL 1 -->
+<!-- estes botões acionam os botões da Kiwify da primeira oferta (o script só funciona uma vez por página) -->
+<div class="kiwify-botoes">
+
+<button type="button" class="kw-proxy-sim" onclick="document.getElementById('kiwify-upsell-trigger-3oLEQ2J').click()">OUI, AJOUTER À MA COMMANDE</button>
+<div class="kw-proxy-nao" onclick="document.getElementById('kiwify-upsell-cancel-trigger-3oLEQ2J').click()">Non, je renonce à ces avantages</div>
+
+<p class="aviso-3ds" style="font-family: 'Poppins'; font-size: 13px; line-height: 1.4; color: #555555; text-align: center; margin: 4px auto 0; max-width: 420px;">🔒 Ta banque peut te demander une confirmation (application ou SMS) : valide-la pour recevoir ton accès.</p>
+
+</div>
 
 </div>
 
